@@ -14,8 +14,12 @@
 --       a) Nama sama: >= 2 program dengan kumpulan kata khas yang IDENTIK (mis. Seragam Januari/Februari).
 --       b) Kata paling khas: sisa program dikelompokkan per kata, mulai dari kata yang paling jarang (mis. JAKIM).
 --     Satu program hanya muncul di satu saran.
---  6. Saran B (tambahan untuk gabungan yang ada): program yang belum masuk gabungan mana pun, kata khasnya ada di
---     NAMA gabungan atau dimiliki sebagian besar (>= setengah) anggotanya, dan belum pernah dikeluarkan/ditolak.
+--  6. Saran B (tambahan untuk gabungan yang ada): program yang belum masuk gabungan mana pun, belum pernah
+--     dikeluarkan/ditolak dari gabungan itu, dan (D-53a, diperketat setelah uji data demo):
+--       a) memuat SEMUA kata khas NAMA gabungan (mis. gabungan "Seragam 2027" -> program berkata "Seragam"), ATAU
+--       b) berbagi >= 2 kata inti gabungan, ATAU 1 kata inti yang ditulis HURUF BESAR (mis. JAKIM).
+--          Kata inti = kata yang dimiliki >= 2 anggota DAN >= setengah anggota.
+--     (Sebelumnya satu kata dari satu anggota saja sudah cukup, sehingga gabungan 2 anggota menarik puluhan saran tidak relevan.)
 --  7. Saran HANYA dibaca; program tidak pernah masuk sendiri. Dihitung setiap kali diminta (tanpa proses latar belakang).
 -- =====================================================================
 
@@ -156,24 +160,41 @@ begin
   from (select v_map ->> t.word as k, count(distinct p.id) f
         from public.programs p cross join lateral public._rab_tokens(p.nama_program) t group by 1) x;
 
-  -- 3) Saran B: tambahan untuk gabungan yang ada (kata dari nama gabungan atau milik >= setengah anggota)
+  -- Kata yang ditulis HURUF BESAR (singkatan/nama khusus, mis. JAKIM): dipakai saran B dan saran A (4b)
+  select coalesce(array_agg(x.k), '{}') into v_strong
+  from (select v_map ->> t.word as k
+        from public.programs p cross join lateral public._rab_tokens(p.nama_program) t
+        group by 1
+        having count(*) filter (where t.raw = upper(t.raw) and t.raw ~ '[[:alpha:]]') * 2 > count(*)) x;
+
+  -- 3) Saran B: tambahan untuk gabungan yang ada (D-53a)
+  --    a) memuat SEMUA kata khas nama gabungan, atau
+  --    b) berbagi >= 2 kata inti (dimiliki >= 2 anggota dan >= setengah anggota), atau 1 kata inti HURUF BESAR.
   with
   pk as (select distinct p.id, v_map ->> t.word as k
          from public.programs p cross join lateral public._rab_tokens(p.nama_program) t
          where not ((v_map ->> t.word) = any (v_common))),
   gsize as (select group_id, count(*) n from public.consolidation_members group by group_id),
-  gk as (select g.id gid, v_map ->> t.word k
-         from public.consolidation_groups g cross join lateral public._rab_tokens(g.name) t
-         where not ((v_map ->> t.word) = any (v_common))
-         union
-         select m.group_id, pk.k from public.consolidation_members m join pk on pk.id = m.program_id
-         group by m.group_id, pk.k
-         having count(distinct m.program_id) * 2 >= (select n from gsize where gsize.group_id = m.group_id)),
-  cand as (select gk.gid, pk.id pid, array_agg(distinct pk.k order by pk.k) ks
-           from pk join gk on gk.k = pk.k
-           where not exists (select 1 from public.consolidation_members m where m.program_id = pk.id)
-             and not exists (select 1 from public.consolidation_exclusions e where e.group_id = gk.gid and e.program_id = pk.id)
-           group by gk.gid, pk.id)
+  gname as (select distinct g.id gid, v_map ->> t.word k
+            from public.consolidation_groups g cross join lateral public._rab_tokens(g.name) t
+            where not ((v_map ->> t.word) = any (v_common))),
+  gname_n as (select gid, count(*) n from gname group by gid),
+  gcore as (select m.group_id gid, pk.k from public.consolidation_members m join pk on pk.id = m.program_id
+            group by m.group_id, pk.k
+            having count(distinct m.program_id) >= 2
+               and count(distinct m.program_id) * 2 >= (select n from gsize where gsize.group_id = m.group_id)),
+  free as (select pk.id, pk.k from pk
+           where not exists (select 1 from public.consolidation_members m where m.program_id = pk.id)),
+  hit as (select g.gid, f.id pid, f.k, 'name' src from gname g join free f on f.k = g.k
+          union
+          select c.gid, f.id, f.k, 'core' from gcore c join free f on f.k = c.k),
+  cand as (select h.gid, h.pid, array_agg(distinct h.k order by h.k) ks
+           from hit h
+           where not exists (select 1 from public.consolidation_exclusions e where e.group_id = h.gid and e.program_id = h.pid)
+           group by h.gid, h.pid
+           having count(distinct h.k) filter (where h.src = 'name') = coalesce((select n.n from gname_n n where n.gid = h.gid), -1)
+               or count(distinct h.k) filter (where h.src = 'core') >= 2
+               or coalesce(bool_or(h.src = 'core' and h.k = any (v_strong)), false))
   select coalesce(jsonb_agg(jsonb_build_object('gid', c.gid, 'pid', c.pid, 'ks', to_jsonb(c.ks))), '[]'::jsonb)
     into v_b from cand c;
 
@@ -204,11 +225,6 @@ begin
 
     -- 4b) Kata paling khas lebih dulu (paling jarang muncul), dari sisa program. Kelompok hanya disarankan bila
     --     programnya berbagi >= 2 kata khas, ATAU kata itu ditulis HURUF BESAR (singkatan/nama khusus, mis. JAKIM).
-    select coalesce(array_agg(x.k), '{}') into v_strong
-    from (select v_map ->> t.word as k
-          from public.programs p cross join lateral public._rab_tokens(p.nama_program) t
-          group by 1
-          having count(*) filter (where t.raw = upper(t.raw) and t.raw ~ '[[:alpha:]]') * 2 > count(*)) x;
     for r in
       select distinct k.k, coalesce((v_freq ->> k.k)::int, 0) f
       from unnest(v_keys) ks, unnest(string_to_array(ks, ' ')) k(k)

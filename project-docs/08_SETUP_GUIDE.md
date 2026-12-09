@@ -63,6 +63,22 @@ Khusus perubahan D-38 (PIN Finance 8 -> 6 digit): jalankan `07_reset_semua_pin.s
 
 ## D1e. Memasang saran otomatis RAB Gabungan (D-53)
 Sama seperti D1d, dengan file `db/05c_rab_saran.sql` (butuh 05b sudah terpasang): backup -> SQL Editor -> Run -> cek keamanan (D2) SEMUA LULUS -> baru web dikirim.
+Bila 05c diperbarui (mis. D-53a, saran tambahan diperketat), jalankan ulang file yang sama; aman dijalankan ulang dan data tidak berubah.
+
+## D1f. Data demo lengkap untuk uji coba & presentasi (D-55)
+Hanya bila database BELUM berisi data asli (skrip menolak jalan bila ada program yang bukan data demo).
+1. Backup dulu (bagian I).
+2. Pastikan 05b dan 05c (versi terbaru) sudah terpasang.
+3. SQL Editor -> buka `db/95_data_demo.sql` -> ganti `'TIDAK'` menjadi `'YA'` di baris konfirmasi -> Run.
+   Hasil: tabel ringkasan (sekitar 178 program, 20 Draft, 13 divisi, 12 bulan, 6 RAB Gabungan). Bila muncul pesan
+   "Kategori ... tidak ada / nonaktif", tidak ada yang berubah; kirim pesannya ke Claude.
+4. Isi demo: semua divisi Januari-Desember, Draft, revisi Finance dan notifikasinya, perubahan dari divisi,
+   program yang dihapus, RAB Gabungan (termasuk dari saran otomatis, dikeluarkan, ditolak, diabaikan), dan saran
+   baru yang menunggu ditinjau (mis. JAKIM). Pelaku di Log tertulis "Data Demo". PIN tidak berubah.
+5. Selesai demo / sebelum divisi mulai mengisi data asli:
+   - Semua isi memang data uji -> `97_reset_pengajuan.sql` (semua pengajuan kosong, PIN tetap). **Disarankan.**
+   - Hanya data demo yang dihapus (data buatan orang tetap) -> `96_hapus_data_demo.sql`.
+   Keduanya juga butuh `'TIDAK'` diganti `'YA'`.
 
 ## D2. Uji keamanan di Supabase (Fase 3 - WAJIB sebelum data asli masuk)
 1. Siapkan Project URL dan anon/publishable key DEV (Project Settings -> API / Data API).

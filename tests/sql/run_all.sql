@@ -921,6 +921,46 @@ begin
   delete from audit_log where entity_type = 'consolidation';
 end $$;
 
+-- D-53a: saran tambahan diperketat (satu kata milik satu anggota saja tidak cukup)
+do $$
+declare
+  fin text := current_setting('test.tok_fin52');
+  d1 smallint := (select id from divisions where code = 'business-development');
+  d2 smallint := (select id from divisions where code = 'hr-pd');
+  c smallint := (select min(id) from program_categories);
+  m1 uuid; m2 uuid; x1 uuid; x2 uuid; w1 uuid; w2 uuid; y1 uuid; y2 uuid; g1 bigint; g2 bigint; v jsonb; f1 jsonb; f2 jsonb;
+begin
+  insert into programs (division_id, nama_program, program_category_id, periode_bulan, pic_nama) values (d1, 'Plokmn Alfa Terapis', c, 1, 'Uji Saran53a') returning id into m1;
+  insert into programs (division_id, nama_program, program_category_id, periode_bulan, pic_nama) values (d2, 'Plokmn Beta Gudang', c, 2, 'Uji Saran53a') returning id into m2;
+  insert into programs (division_id, nama_program, program_category_id, periode_bulan, pic_nama) values (d2, 'Rekrutmen Terapis Zxcvbn', c, 3, 'Uji Saran53a') returning id into x1;
+  insert into programs (division_id, nama_program, program_category_id, periode_bulan, pic_nama) values (d1, 'Logistik Plokmn Delegasi', c, 4, 'Uji Saran53a') returning id into x2;
+  insert into programs (division_id, nama_program, program_category_id, periode_bulan, pic_nama) values (d1, 'Wqazx Hjklm Survei', c, 5, 'Uji Saran53a') returning id into w1;
+  insert into programs (division_id, nama_program, program_category_id, periode_bulan, pic_nama) values (d2, 'Wqazx Hjklm Desain', c, 6, 'Uji Saran53a') returning id into w2;
+  insert into programs (division_id, nama_program, program_category_id, periode_bulan, pic_nama) values (d1, 'Wqazx Hjklm Promosi', c, 7, 'Uji Saran53a') returning id into y1;
+  insert into programs (division_id, nama_program, program_category_id, periode_bulan, pic_nama) values (d2, 'Wqazx Lorem Satuan', c, 8, 'Uji Saran53a') returning id into y2;
+  g1 := (rpc_f_rab_save(fin, null, 'Plokmn 2027', null) ->> 'id')::bigint;
+  perform rpc_f_rab_add(fin, g1, jsonb_build_array(m1, m2));
+  g2 := (rpc_f_rab_save(fin, null, 'Proyek Uji Gabungan', null) ->> 'id')::bigint;
+  perform rpc_f_rab_add(fin, g2, jsonb_build_array(w1, w2));
+
+  v := rpc_f_rab_suggestions(fin);
+  select x -> 'programs' into f1 from jsonb_array_elements(v -> 'for_group') x where (x ->> 'group_id')::bigint = g1;
+  select x -> 'programs' into f2 from jsonb_array_elements(v -> 'for_group') x where (x ->> 'group_id')::bigint = g2;
+  perform test.ok(coalesce(f1 @> jsonb_build_array(jsonb_build_object('id', x2, 'why', jsonb_build_array('Plokmn'))), false),
+                  'D-53a program yang memuat kata nama gabungan disarankan', coalesce(f1::text, 'tidak ada'));
+  perform test.ok(not coalesce(f1 @> jsonb_build_array(jsonb_build_object('id', x1)), false),
+                  'D-53a kata milik SATU anggota saja (Terapis) tidak cukup untuk disarankan', coalesce(f1::text, 'tidak ada'));
+  perform test.ok(coalesce(f2 @> jsonb_build_array(jsonb_build_object('id', y1)), false),
+                  'D-53a berbagi 2 kata inti anggota disarankan walau nama gabungan berbeda', coalesce(f2::text, 'tidak ada'));
+  perform test.ok(not coalesce(f2 @> jsonb_build_array(jsonb_build_object('id', y2)), false),
+                  'D-53a hanya 1 kata inti biasa tidak disarankan', coalesce(f2::text, 'tidak ada'));
+
+  perform rpc_f_rab_delete(fin, g1);
+  perform rpc_f_rab_delete(fin, g2);
+  delete from programs where pic_nama = 'Uji Saran53a';
+  delete from audit_log where entity_type = 'consolidation';
+end $$;
+
 -- Bersihkan alat uji dan kembalikan PIN seperti sebelum tes
 update divisions d set pin_hash = b.pin_hash, pin_updated_at = b.pin_updated_at from _pin_backup b where b.id = d.id;
 delete from app_settings where key = 'finance_pin_hash' and not exists (select 1 from _master_backup);
