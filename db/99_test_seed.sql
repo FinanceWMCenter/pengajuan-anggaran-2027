@@ -48,7 +48,7 @@ demo_khusus (div, nama, kat, bulan, pic, status, items) as (values
   ["Tiket pesawat peserta cabang", "Transport", 8, "orang", 1800000, null],
   ["Buku dan assessment DISC", "ATK & Cetak", 20, "set", 275000, null]]'),
 ('hr-pd', 'Onboarding Karyawan Baru Q1', 'Training', 3, 'Andi Pratama', 'diajukan', '[
-  ["Welcome kit karyawan baru", "Perlengkapan & Merchandise", 25, "paket", 175000, null],
+  ["Welcome kit karyawan baru", "Merchandise", 25, "paket", 175000, null],
   ["Konsumsi sesi onboarding", "Konsumsi", 25, "porsi", 60000, null],
   ["Cetak buku panduan karyawan", "ATK & Cetak", 25, "pcs", 40000, null]]'),
 ('hr-pd', 'Langganan Platform E-Learning', 'Pengembangan Sistem / IT', 1, 'Dewi Lestari', 'diajukan', '[
@@ -68,17 +68,17 @@ demo_khusus (div, nama, kat, bulan, pic, status, items) as (values
   ["Konsumsi karyawan dan keluarga", "Konsumsi", 450, "porsi", 95000, null],
   ["Bus pariwisata", "Transport", 8, "unit", 3200000, null],
   ["Event organizer dan MC", "Jasa", 1, "paket", 18000000, null],
-  ["Doorprize", "Perlengkapan & Merchandise", 1, "paket", 15000000, null],
-  ["Kaos seragam acara", "Perlengkapan & Merchandise", 450, "pcs", 65000, null]]'),
+  ["Doorprize", "Merchandise", 1, "paket", 15000000, null],
+  ["Kaos seragam acara", "Merchandise", 450, "pcs", 65000, null]]'),
 ('hr-eb', 'Perlengkapan Program Wellness Karyawan', 'Kesejahteraan Karyawan', 2, 'Rina Marlina', 'diajukan', '[
   ["Matras yoga dan perlengkapan", "Peralatan / Aset", 30, "pcs", 150000, null],
   ["Speaker portable untuk senam", "Peralatan / Aset", 2, "unit", 1750000, null]]'),
 ('hr-eb', 'Bingkisan Hari Raya Karyawan', 'Kesejahteraan Karyawan', 3, 'Fitri Handayani', 'diajukan', '[
-  ["Parcel lebaran", "Perlengkapan & Merchandise", 210, "paket", 250000, null],
+  ["Parcel lebaran", "Merchandise", 210, "paket", 250000, null],
   ["Ongkos kirim ke cabang", "Transport", 12, "kali", 300000, null]]'),
 ('hr-eb', 'Apresiasi Karyawan Berprestasi', 'Kesejahteraan Karyawan', 12, 'Fitri Handayani', 'diajukan', '[
   ["Plakat dan sertifikat", "ATK & Cetak", 15, "pcs", 350000, null],
-  ["Voucher hadiah", "Perlengkapan & Merchandise", 15, "pcs", 1000000, null],
+  ["Voucher hadiah", "Merchandise", 15, "pcs", 1000000, null],
   ["Gala dinner", "Konsumsi", 60, "porsi", 250000, null]]'),
 ('hr-eb', 'Vaksinasi Influenza Karyawan', 'Kesejahteraan Karyawan', 10, 'Rina Marlina', 'draft', '[
   ["Vaksin influenza", "Jasa", 200, "orang", 225000, null]]'),
@@ -87,15 +87,15 @@ demo_khusus (div, nama, kat, bulan, pic, status, items) as (values
   ["Sewa booth job fair", "Sewa (venue, alat)", 3, "kali", 3500000, "3 kampus"],
   ["Banner dan brosur rekrutmen", "ATK & Cetak", 3, "paket", 1200000, null],
   ["Transport dan uang makan tim", "Transport", 3, "kali", 750000, null],
-  ["Merchandise untuk kandidat", "Perlengkapan & Merchandise", 150, "pcs", 30000, null]]'),
+  ["Merchandise untuk kandidat", "Merchandise", 150, "pcs", 30000, null]]'),
 ('hr-ta', 'Iklan Lowongan Job Portal', 'Rekrutmen', 1, 'Bayu Setiawan', 'diajukan', '[
   ["Paket iklan premium job portal", "Software & Langganan", 12, "bulan", 2500000, null],
-  ["Boost iklan media sosial", "Marketing", 6, "kali", 1000000, null]]'),
+  ["Boost iklan media sosial", "Promosi / Iklan", 6, "kali", 1000000, null]]'),
 ('hr-ta', 'Psikotes & Assessment Kandidat', 'Rekrutmen', 4, 'Bayu Setiawan', 'diajukan', '[
   ["Psikotes online", "Jasa", 120, "orang", 150000, null],
   ["Assessment center kandidat supervisor", "Jasa", 8, "orang", 1750000, null]]'),
 ('hr-ta', 'Rekrutmen Fisioterapis Cabang Baru', 'Rekrutmen', 8, 'Lia Kurniasih', 'diajukan', '[
-  ["Iklan lowongan lokal", "Marketing", 2, "paket", 1500000, null],
+  ["Iklan lowongan lokal", "Promosi / Iklan", 2, "paket", 1500000, null],
   ["Tiket dan hotel interview luar kota", "Transport", 2, "kali", 3500000, null],
   ["Medical check up pra-kerja", "Jasa", 10, "orang", 450000, null]]'),
 ('hr-ta', 'Employer Branding Konten Karier', 'Kampanye & Promosi', 10, 'Lia Kurniasih', 'draft', '[
@@ -120,8 +120,8 @@ demo_khusus (div, nama, kat, bulan, pic, status, items) as (values
   ["Alat tulis kantor", "ATK & Cetak", 1, "paket", 4500000, null],
   ["Tinta isi ulang printer", "ATK & Cetak", 2.5, "botol", 33333, null]]'),
 ('hr-ga-purchasing', 'Seragam Terapis & Staf', 'Pengadaan Barang & Aset', 4, 'Hendra Wijaya', 'diajukan', '[
-  ["Seragam terapis (2 stel per orang)", "Perlengkapan & Merchandise", 160, "pcs", 185000, null],
-  ["Seragam staf front office", "Perlengkapan & Merchandise", 40, "pcs", 210000, null]]'),
+  ["Seragam terapis (2 stel per orang)", "Perlengkapan", 160, "pcs", 185000, null],
+  ["Seragam staf front office", "Perlengkapan", 40, "pcs", 210000, null]]'),
 ('hr-ga-purchasing', 'Perpanjangan Asuransi Aset Klinik', 'Perizinan, Legal & Kepatuhan', 11, 'Hendra Wijaya', 'draft', '[
   ["Premi asuransi properti dan alat", "Jasa", 1, "paket", 28000000, null]]'),
 -- HR-OPS
@@ -170,14 +170,14 @@ demo_khusus (div, nama, kat, bulan, pic, status, items) as (values
   ["Solar genset cadangan", "Operasional", 37.75, "liter", 12333, "harga per liter"]]'),
 -- Brand and Communication
 ('brand-communication', 'Kampanye Hari Fisioterapi Sedunia', 'Kampanye & Promosi', 9, 'Nadia Putri', 'diajukan', '[
-  ["Iklan digital Meta dan Google", "Marketing", 1, "paket", 25000000, null],
+  ["Iklan digital Meta dan Google", "Promosi / Iklan", 1, "paket", 25000000, null],
   ["Sewa spot free screening postur di mal", "Sewa (venue, alat)", 2, "hari", 7500000, null],
-  ["Merchandise kampanye", "Perlengkapan & Merchandise", 500, "pcs", 25000, null]]'),
+  ["Merchandise kampanye", "Merchandise", 500, "pcs", 25000, null]]'),
 ('brand-communication', 'Kerja Sama KOL Kesehatan', 'Kampanye & Promosi', 3, 'Gilang Ramadhan', 'diajukan', '[
   ["Fee KOL kesehatan", "Jasa", 4, "orang", 7500000, null]]'),
 ('brand-communication', 'Press Release & Media Gathering', 'Event', 5, 'Gilang Ramadhan', 'diajukan', '[
   ["Sewa restoran untuk media", "Sewa (venue, alat)", 1, "kali", 8000000, null],
-  ["Goodie bag media", "Perlengkapan & Merchandise", 30, "paket", 200000, null],
+  ["Goodie bag media", "Merchandise", 30, "paket", 200000, null],
   ["Distribusi press release", "Jasa", 1, "paket", 5000000, null]]'),
 ('brand-communication', 'Rebranding Signage Cabang', 'Renovasi & Pemeliharaan', 8, 'Nadia Putri', 'draft', '[
   ["Signage neon box", "Peralatan / Aset", 4, "unit", 12000000, null]]'),
@@ -252,17 +252,17 @@ demo_khusus (div, nama, kat, bulan, pic, status, items) as (values
   ["Alat elektroterapi (TENS/US)", "Peralatan / Aset", 4, "unit", 18000000, null],
   ["Alat latihan dan matras", "Peralatan / Aset", 1, "paket", 22500000, null]]'),
 ('project-expansion', 'Rekrutmen Tim Cabang Baru', 'Rekrutmen', 7, 'Intan Permatasari', 'diajukan', '[
-  ["Iklan lowongan terapis dan front office", "Marketing", 2, "paket", 1500000, null],
+  ["Iklan lowongan terapis dan front office", "Promosi / Iklan", 2, "paket", 1500000, null],
   ["Psikotes kandidat", "Jasa", 40, "orang", 150000, null],
   ["Medical check up pra-kerja", "Jasa", 12, "orang", 450000, null]]'),
 ('project-expansion', 'Promosi Pra-Pembukaan Cabang Baru', 'Kampanye & Promosi', 8, 'Rizky Maulana', 'diajukan', '[
-  ["Iklan digital area Tangerang Selatan", "Marketing", 2, "bulan", 7500000, null],
+  ["Iklan digital area Tangerang Selatan", "Promosi / Iklan", 2, "bulan", 7500000, null],
   ["Brosur dan spanduk", "ATK & Cetak", 1, "paket", 4500000, null],
   ["Free screening postur di perumahan", "Operasional", 4, "kali", 2500000, null]]'),
 ('project-expansion', 'Grand Opening Cabang Tangerang Selatan', 'Event', 9, 'Intan Permatasari', 'diajukan', '[
   ["Event organizer grand opening", "Jasa", 1, "paket", 25000000, null],
   ["Konsumsi tamu undangan", "Konsumsi", 200, "porsi", 75000, null],
-  ["Souvenir pengunjung", "Perlengkapan & Merchandise", 300, "pcs", 35000, null]]'),
+  ["Souvenir pengunjung", "Merchandise", 300, "pcs", 35000, null]]'),
 ('project-expansion', 'Studi Kelayakan Cabang Ketiga (2028)', 'Riset & Pengembangan Layanan', 11, 'Rizky Maulana', 'draft', '[
   ["Konsultan studi kelayakan", "Jasa", 1, "paket", 35000000, null],
   ["Survei kandidat lokasi", "Transport", 8, "kali", 400000, null]]')
@@ -280,7 +280,7 @@ tpl_raw (div, nama, kat, pic, mode, items) as (values
   ["Instruktur senam dan yoga", "Honorarium / Narasumber", 2, "kali", 400000, null],
   ["Buah dan air mineral peserta", "Konsumsi", 1, "paket", 750000, null]]'),
 ('hr-ta', 'Rekrutmen Rutin Terapis & Staf ({bulan})', 'Rekrutmen', 'Lia Kurniasih', 'semua', '[
-  ["Iklan lowongan", "Marketing", 1, "paket", 1500000, null],
+  ["Iklan lowongan", "Promosi / Iklan", 1, "paket", 1500000, null],
   ["Psikotes online kandidat", "Jasa", 15, "orang", 150000, null],
   ["Medical check up pra-kerja", "Jasa", 4, "orang", 450000, null]]'),
 ('hr-ga-purchasing', 'Kebersihan & Perbaikan Kecil Gedung ({bulan})', 'Renovasi & Pemeliharaan', 'Joko Susilo', 'kosong', '[
@@ -299,8 +299,8 @@ tpl_raw (div, nama, kat, pic, mode, items) as (values
   ["Kinesio tape", "Operasional", 40, "pcs", 95000, null],
   ["Tissue dan handuk sekali pakai", "Operasional", 1, "paket", 2200000, null]]'),
 ('brand-communication', 'Iklan Digital ({bulan})', 'Kampanye & Promosi', 'Nadia Putri', 'semua', '[
-  ["Budget Meta Ads", "Marketing", 1, "bulan", 8000000, null],
-  ["Budget Google Ads", "Marketing", 1, "bulan", 6000000, null]]'),
+  ["Budget Meta Ads", "Promosi / Iklan", 1, "bulan", 8000000, null],
+  ["Budget Google Ads", "Promosi / Iklan", 1, "bulan", 6000000, null]]'),
 ('creative', 'Konten Media Sosial ({bulan})', 'Kampanye & Promosi', 'Putri Ayu', 'kosong', '[
   ["Produksi foto dan video konten", "Jasa", 8, "kali", 750000, null],
   ["Talent konten", "Honorarium / Narasumber", 2, "orang", 750000, null]]'),

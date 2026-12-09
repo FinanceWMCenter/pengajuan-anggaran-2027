@@ -70,22 +70,28 @@ where not exists (select 1 from public.program_categories c where lower(c.name) 
 order by v.sort_order;
 
 -- Kategori baris kebutuhan: 5 awal dari Finance + 8 tambahan
-insert into public.item_categories (name, sort_order)
-select v.name, v.sort_order
+-- 2026-12: sama dengan Master Kategori PROD. "Perlengkapan & Merchandise" dipecah menjadi "Perlengkapan" dan
+-- "Merchandise" (yang lama nonaktif, tidak dihapus - D-31), ditambah "Promosi / Iklan".
+-- Hanya MENAMBAH kategori yang belum ada; kategori yang sudah ada (dan status aktifnya) tidak diubah.
+insert into public.item_categories (name, sort_order, is_active)
+select v.name, v.sort_order, v.is_active
 from (values
-  ('Jasa', 1),
-  ('Konsumsi', 2),
-  ('Transport', 3),
-  ('Operasional', 4),
-  ('Marketing', 5),
-  ('Akomodasi', 6),
-  ('Honorarium / Narasumber', 7),
-  ('Sewa (venue, alat)', 8),
-  ('ATK & Cetak', 9),
-  ('Perlengkapan & Merchandise', 10),
-  ('Peralatan / Aset', 11),
-  ('Perizinan & Legal', 12),
-  ('Software & Langganan', 13)
-) as v(name, sort_order)
+  ('Jasa', 1, true),
+  ('Konsumsi', 2, true),
+  ('Transport', 3, true),
+  ('Operasional', 4, true),
+  ('Marketing', 5, true),
+  ('Akomodasi', 6, true),
+  ('Honorarium / Narasumber', 7, true),
+  ('Sewa (venue, alat)', 8, true),
+  ('ATK & Cetak', 9, true),
+  ('Perlengkapan & Merchandise', 10, false),
+  ('Peralatan / Aset', 11, true),
+  ('Perizinan & Legal', 12, true),
+  ('Software & Langganan', 13, true),
+  ('Perlengkapan', 14, true),
+  ('Merchandise', 15, true),
+  ('Promosi / Iklan', 16, true)
+) as v(name, sort_order, is_active)
 where not exists (select 1 from public.item_categories c where lower(c.name) = lower(v.name))
 order by v.sort_order;

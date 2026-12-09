@@ -2,29 +2,20 @@
 
 Baca file ini + `10_DECISIONS_LOG.md` dulu setiap memulai sesi baru.
 
-## Posisi saat ini (2026-11-09)
-- **Selesai (lokal, teruji):** Fase 0, 1, 2, 4, 5, 6, 7, 8, 9 dan bagian kode Fase 11 (workflow deploy + keepalive). Tampilan memakai design kit WM Center (D-36), jadi Fase 12 praktis sudah tergabung.
-- **Fase 3 selesai (2026-11-09):** Supabase DEV `anggaran-2027-dev` terpasang (SQL 01-06 + data demo), audit angka SEMUA COCOK, uji keamanan REST SEMUA LULUS, `web/config.js` menunjuk DEV.
-- **Belum bisa dikerjakan Claude (butuh akun Finance):** Fase 10 (UAT 2-3 divisi pilot), Fase 11 (deploy nyata, keepalive, backup + latihan restore).
-- **Sudah di-push** (commit d0d6ee8) dan web tayang di https://financewmcenter.github.io/pengajuan-anggaran-2027/ (belum terhubung database sampai `web/config.js` diisi). `project-docs/` tidak bisa dibuka lewat web (R-01 lulus).
-
-## Menunggu Finance (urut)
-1. ~~Cek hasil lalu commit + push~~ (selesai 2026-11-09; GitHub Pages Source: GitHub Actions sudah aktif).
-2. Buat project Supabase DEV (`08_SETUP_GUIDE.md` bagian C) -> jalankan SQL (bagian D: 01-05, `06_bootstrap.sql`, lalu `99_test_seed.sql` untuk data demo) -> isi `web/config.js` (bagian E).
-3. Jalankan `tests\rest_security_check.ps1` (bagian D2) -> kirim hasilnya ke Claude (Fase 3).
-4. Coba web: `node tools/serve.mjs` -> http://localhost:8080 (bagian F).
-5. GitHub: Settings -> Pages -> Source: GitHub Actions; isi Variables `SUPABASE_URL`, `SUPABASE_ANON_KEY` (bagian G, H).
-6. Pilih 2-3 divisi pilot untuk UAT (Fase 10).
+## Posisi saat ini (2026-12-09)
+- **PROD tayang sejak 2026-11-18:** Supabase `anggaran-2027-prod` (Singapore), web https://financewmcenter.github.io/pengajuan-anggaran-2027/ (`web/config.js` menunjuk PROD). DEV hanya untuk uji coba (belum dipasangi 05b/05c).
+- **Fitur lengkap:** login PIN langsung, form 2 langkah + impor/template Excel (dropdown kategori), Dashboard bergrafik (Finance & divisi) + pop-up rincian, revisi Finance per item + riwayat + notifikasi, Log, Export, backup Excel/CSV, RAB Gabungan (D-52) + saran otomatis (D-53/D-53a), grafik Per bulan gaya baru (D-54).
+- **Isi PROD saat ini: DATA DEMO** (`db/95_data_demo.sql`, D-55) untuk uji coba & presentasi; belum ada data asli. Sebelum divisi mulai mengisi data asli: jalankan `db/97_reset_pengajuan.sql` (semua pengajuan kosong, PIN tetap).
+- **Berbagi repo:** penerima memasang salinan sendiri dengan `12_PASANG_SALINAN.md` (Supabase sendiri + data demo yang sama; terpisah dari PROD).
 
 ## Isi repo (ringkas)
-- `db/`: 01 skema, 02 data master, 03 fungsi RPC, 04 keamanan, 05 overview, 06 PIN awal acak, 98 hapus data uji, 99 data uji.
-- `web/`: aplikasi (Home, PIN gate, Ringkasan, Form 2 langkah + impor Excel, Detail, Overview, Finance: Overview/Semua Program/Divisi & PIN/Kategori/Log/Export).
-- `tests/`: `sql/run_all.sql` (128 cek), `run_db_tests.ps1`, `rest_security_check.ps1`, `js/utils.test.mjs` (38 cek).
-- `tools/serve.mjs`, `.github/workflows/deploy-pages.yml`, `.github/workflows/keepalive.yml`.
+- `db/`: 01 skema, 02 data master (13 divisi, kategori sama dengan PROD), 03 fungsi RPC, 04 keamanan, 05 Dashboard, 05b RAB Gabungan, 05c saran otomatis, 06 PIN awal acak, 07 reset semua PIN, 95 data demo lengkap, 96 hapus data demo, 97 kosongkan pengajuan (PIN tetap), 98 hapus data uji + PIN, 99 data uji tes otomatis.
+- `web/`: aplikasi (tanpa build). `tools/`: serve.mjs, backup.ps1, restore_test.ps1, backup_baca.sql, backup_excel.mjs.
+- `tests/`: `sql/run_all.sql` (334 cek), `sql/reconcile.sql` (audit angka), `run_db_tests.ps1`, `rest_security_check.ps1`, `js/utils.test.mjs` (38 cek).
 
-## Hasil uji terakhir (2026-11-09, lokal)
-- SQL: 128/128 lulus. Utilitas JS: 38/38 lulus. Browser end-to-end (Chrome 1366px + 360px): 85/85 lulus.
-- Rincian per ID tes: `07_THE_SAFETY_NET_TESTING.md` bagian 10. Bug & perbaikan: `06_ERROR_LOG_BUG.md` (BUG-001..013; tidak ada Critical/High terbuka; BUG-004 menunggu verifikasi di Supabase).
+## Hasil uji terakhir (2026-12-09, lokal)
+- SQL 334/334 lulus; audit angka SEMUA COCOK. Pemasangan dari nol sesuai 12_PASANG_SALINAN (01-05c, 06, 95): 14 PIN, 178 program, 6 RAB Gabungan, SEMUA COCOK. Uji web pada data demo 27/27. Cek keamanan REST PROD: SEMUA LULUS.
+- Rincian per fitur: `07_THE_SAFETY_NET_TESTING.md`.
 
 ## Catatan lingkungan
 - Repo remote: github.com/FinanceWMCenter/pengajuan-anggaran-2027.
@@ -50,3 +41,5 @@ Baca file ini + `10_DECISIONS_LOG.md` dulu setiap memulai sesi baru.
 | 2026-11-10 | Animasi selamat datang | D-41 opsi D (gerbang navy -> menyusut ke ikon akun), dipercepat ~18%. Tes animasi 17/17 + regresi penuh lulus. Berikutnya: PROD |
 | 2026-11-11 | Pop-up rincian Overview Finance | D-42: kartu/baris bisa diklik, 383 angka cocok 3 arah, regresi penuh lulus. 05_overview.sql sudah dijalankan Finance di DEV (Success), web dikirim. Revisi: kolom pertama Bulan, tanpa Tgl Pengajuan, subtotal per divisi; 3.018 cek pop-up dan regresi penuh lulus |
 | 2026-11-11 | Revisi Finance per item, riwayat, notifikasi | D-43: lokal lulus (SQL 227, klik 83/83, regresi penuh, data salinan DEV utuh). Finance sudah menjalankan 01, 03, 04 di DEV (Success); cek keamanan REST DEV lulus; web dikirim |
+| 2026-11-12 s.d. 2026-11-20 | D-44..D-54 | Dashboard bergrafik, backup Excel/CSV, PROD go-live (2026-11-18), dropdown kategori Excel, footer logo, RAB Gabungan tahap 1 & 2, grafik Per bulan gaya baru. Rincian: 10_DECISIONS_LOG.md |
+| 2026-12-09 | D-53a, D-55, berbagi | Saran tambahan diperketat; data demo lengkap dimasukkan ke PROD; 02 & 99 disamakan dengan kategori PROD; panduan 12_PASANG_SALINAN.md + README diperbarui |

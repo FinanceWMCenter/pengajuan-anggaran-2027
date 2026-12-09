@@ -48,10 +48,15 @@ Tambahan:
 2. Honorarium / Narasumber
 3. Sewa (venue, alat)
 4. ATK & Cetak
-5. Perlengkapan & Merchandise
-6. Peralatan / Aset
-7. Perizinan & Legal
-8. Software & Langganan
+5. Peralatan / Aset
+6. Perizinan & Legal
+7. Software & Langganan
+8. Perlengkapan (seragam, name tag, alat pendukung kerja)
+9. Merchandise (doorprize, parcel, suvenir, goodie bag)
+10. Promosi / Iklan (Meta/Google Ads, iklan lowongan, iklan media)
+
+Nonaktif (tidak bisa dipilih untuk baris baru; data lama tetap tampil - D-31): Perlengkapan & Merchandise
+(dipecah menjadi Perlengkapan dan Merchandise, 2026-12).
 
 Urutan tampil: lima awal, lalu tambahan.
 
